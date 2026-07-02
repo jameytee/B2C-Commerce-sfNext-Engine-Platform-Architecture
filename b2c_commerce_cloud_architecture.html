@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B2C Commerce & sfNext Architecture</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for Salesforce Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Nunito+Sans:wght@700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8F9FC;
+    }
+    .avant-garde {
+      font-family: 'Nunito Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+    /* Salesforce Standard Drop Shadow specs */
+    .premium-shadow {
+      box-shadow: 0 12px 20px rgba(3, 45, 96, 0.08);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .premium-shadow:hover {
+      box-shadow: 0 16px 28px rgba(3, 45, 96, 0.12);
+    }
+    .active-card {
+      border-color: #0176D3 !important;
+      background-color: #F4F8FE !important;
+      box-shadow: 0 0 0 2px rgba(1, 118, 211, 0.2);
+    }
+    @keyframes flow-glow {
+      0% { stroke-dashoffset: 24; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .animated-flow {
+      stroke-dasharray: 6, 3;
+      animation: flow-glow 1.2s linear infinite;
+    }
+  </style>
+</head>
+<body class="p-4 h-screen max-h-screen overflow-hidden flex flex-col justify-between text-slate-700">
+
+  <!-- Compact Header Section -->
+  <header class="flex items-center justify-between border-b border-slate-200 pb-2 mb-3 h-[8%] min-h-[50px]">
+    <div class="flex items-center gap-3">
+      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-100">
+        B2C COMMERCE / SFHEADLESS
+      </span>
+      <div>
+        <h1 class="text-xl md:text-2xl font-extrabold text-[#032d60] avant-garde leading-none">
+          B2C Commerce & sfNext Engine Platform Architecture
+        </h1>
+        <p class="text-xs text-slate-500 font-normal mt-0.5">
+          Interactive execution blueprint mapping requests from Client UI through to Point of Delivery instances.
+        </p>
+      </div>
+    </div>
+    
+    <div class="flex items-center gap-2">
+      <div class="flex items-center bg-emerald-50 px-2.5 py-1 rounded text-emerald-700 text-[11px] border border-emerald-100 font-medium">
+        <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full mr-1.5 animate-pulse"></span>
+        Interactive Slide State
+      </div>
+      <div class="text-[#032d60] font-bold text-xs bg-slate-100 px-2.5 py-1 rounded">L01-S04</div>
+    </div>
+  </header>
+
+  <!-- Interactive Slide Workbench -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 min-h-0 py-1">
+    
+    <!-- LEFT PANEL: interactive diagram (8 columns to maximize diagram scale) -->
+    <div class="lg:col-span-8 flex flex-col bg-white rounded-xl p-4 border border-slate-100 shadow-sm relative overflow-hidden h-full">
+      <div class="flex justify-between items-center mb-2">
+        <h3 class="text-xs font-bold text-[#032d60] uppercase tracking-wider">System Connection Topography</h3>
+        <span class="text-[10px] text-slate-400">Click highlighted components to isolate layers</span>
+      </div>
+
+      <!-- Unified Fluid SVG/Visualization Area with percentage coordinates -->
+      <div class="relative w-full flex-1 bg-slate-50 rounded-xl border border-slate-100 overflow-hidden min-h-0">
+        
+        <!-- Background SVG Connections with Viewbox 100 100 linking elements exactly -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <!-- Flow Path: UI to eCDN -->
+          <path id="flow-ui-ecdn" d="M 23, 20 L 77, 20" stroke="#E2E8F0" stroke-width="0.75" fill="none" />
+          <path id="flow-ui-ecdn-active" class="animated-flow hidden" d="M 23, 20 L 77, 20" stroke="#00A1E0" stroke-width="0.75" fill="none" />
+
+          <!-- Flow Path: eCDN to SCAPI -->
+          <path id="flow-ecdn-scapi" d="M 77, 20 L 71, 50" stroke="#E2E8F0" stroke-width="0.75" fill="none" />
+          <path id="flow-ecdn-scapi-active" class="animated-flow hidden" d="M 77, 20 L 71, 50" stroke="#FF784F" stroke-width="0.75" fill="none" />
+
+          <!-- Flow Path: SCAPI to POD Core -->
+          <path id="flow-scapi-pod" d="M 71, 50 L 26, 80" stroke="#E2E8F0" stroke-width="0.75" fill="none" />
+          <path id="flow-scapi-pod-active" class="animated-flow hidden" d="M 71, 50 L 26, 80" stroke="#0176D3" stroke-width="0.75" fill="none" />
+
+          <!-- Flow Path: SLAS to SCAPI -->
+          <path id="flow-slas-scapi" d="M 23, 50 L 71, 50" stroke="#E2E8F0" stroke-width="0.75" fill="none" />
+          <path id="flow-slas-scapi-active" class="animated-flow hidden" d="M 23, 50 L 71, 50" stroke="#06A59A" stroke-width="0.75" fill="none" />
+          
+          <!-- Flow Path: BM to POD -->
+          <path id="flow-bm-pod" d="M 74, 80 L 26, 80" stroke="#E2E8F0" stroke-width="0.75" fill="none" />
+          <path id="flow-bm-pod-active" class="animated-flow hidden" d="M 74, 80 L 26, 80" stroke="#FE9339" stroke-width="0.75" fill="none" />
+        </svg>
+
+        <!-- Node 1: Client UI -->
+        <div id="btn-layer-ui" class="role-card absolute left-[5%] top-[8%] w-[36%] cursor-pointer border-2 border-slate-200 hover:border-sky-500 hover:scale-[1.01] transition-all p-2.5 bg-white rounded-lg shadow-sm flex items-center gap-3 z-10">
+          <div class="p-2 bg-sky-50 text-sky-500 rounded">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-1-3m9-10h-12a2 2 0 00-2 2v10a2 2 0 00 2 2h12a2 2 0 00 2-2V6a2 2 0 00-2-2z" /></svg>
+          </div>
+          <div class="min-w-0">
+            <span class="block font-bold text-gray-800 text-xs truncate">User Interface (sfNext)</span>
+            <span class="block text-[9px] text-gray-400 truncate">Server-Side Rendered Front</span>
+          </div>
+        </div>
+
+        <!-- Node 2: Dual eCDN Edge -->
+        <div id="btn-layer-ecdn" class="role-card absolute right-[5%] top-[8%] w-[36%] cursor-pointer border-2 border-slate-200 hover:border-[#FF784F] hover:scale-[1.01] transition-all p-2.5 bg-white rounded-lg shadow-sm flex items-center gap-3 z-10">
+          <div class="p-2 bg-orange-50 text-[#FF784F] rounded">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>
+          </div>
+          <div class="min-w-0">
+            <span class="block font-bold text-gray-800 text-xs truncate">Dual eCDN Edge Network</span>
+            <span class="block text-[9px] text-gray-400 truncate">Cloudflare Routing & Protection</span>
+          </div>
+        </div>
+
+        <!-- Node 3: SLAS Auth -->
+        <div id="btn-layer-slas" class="role-card absolute left-[5%] top-[38%] w-[36%] cursor-pointer border-2 border-slate-200 hover:border-[#06A59A] hover:scale-[1.01] transition-all p-2.5 bg-white rounded-lg shadow-sm flex items-center gap-3 z-10">
+          <div class="p-2 bg-teal-50 text-[#06A59A] rounded">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" /></svg>
+          </div>
+          <div class="min-w-0">
+            <span class="block font-bold text-gray-800 text-xs truncate">Auth Gateway (SLAS)</span>
+            <span class="block text-[9px] text-teal-600 truncate">Headless SSO & Customer Identity</span>
+          </div>
+        </div>
+
+        <!-- Node 4: SCAPI Routing -->
+        <div id="btn-layer-scapi" class="role-card absolute right-[5%] top-[38%] w-[46%] cursor-pointer border-2 border-slate-200 hover:border-blue-500 hover:scale-[1.01] transition-all p-2.5 bg-white rounded-lg shadow-sm flex items-center gap-3 z-10">
+          <div class="p-2 bg-blue-50 text-[#0176D3] rounded">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+          </div>
+          <div class="min-w-0">
+            <span class="block font-bold text-gray-800 text-xs truncate">Salesforce Commerce API (SCAPI)</span>
+            <span class="block text-[9px] text-blue-500 truncate">Shopper endpoints vs. Admin routing controls</span>
+          </div>
+        </div>
+
+        <!-- Node 5: Core POD Engine -->
+        <div id="btn-layer-pod" class="role-card absolute left-[5%] bottom-[8%] w-[40%] cursor-pointer border-2 border-slate-200 hover:border-[#032D60] hover:scale-[1.01] transition-all p-2.5 bg-white rounded-lg shadow-sm flex items-center gap-3 z-10">
+          <div class="p-2 bg-indigo-50 text-[#032D60] rounded">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+          </div>
+          <div class="min-w-0">
+            <span class="block font-bold text-gray-800 text-xs truncate">B2C Core POD Platform</span>
+            <span class="block text-[9px] text-slate-500 truncate">Database layers & B2C backend cartridges</span>
+          </div>
+        </div>
+
+        <!-- Node 6: Business Manager Console -->
+        <div id="btn-layer-bm" class="role-card absolute right-[5%] bottom-[8%] w-[40%] cursor-pointer border-2 border-slate-200 hover:border-[#FE9339] hover:scale-[1.01] transition-all p-2.5 bg-white rounded-lg shadow-sm flex items-center gap-3 z-10">
+          <div class="p-2 bg-amber-50 text-[#FE9339] rounded">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          </div>
+          <div class="min-w-0">
+            <span class="block font-bold text-gray-800 text-xs truncate">Business Manager (BM)</span>
+            <span class="block text-[9px] text-[#FE9339] truncate">Commerce Admin & Replication Engine</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Action Panel -->
+      <div class="mt-3 flex gap-3 h-[45px]">
+        <button onclick="startSimulation()" class="bg-[#0176D3] text-white px-4 py-2 rounded-lg font-semibold text-xs hover:bg-[#0b5cab] shadow-sm transition-all flex-1 flex items-center justify-center gap-2">
+          <svg class="w-4 h-4 animate-spin-slow" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /></svg>
+          Simulate User Web Request Pipeline
+        </button>
+        <button onclick="resetVisualization()" class="border border-slate-200 text-slate-600 hover:bg-slate-50 px-4 py-2 rounded-lg text-xs font-semibold transition-all">
+          Reset Diagram
+        </button>
+      </div>
+
+    </div>
+
+    <!-- RIGHT PANEL: slide dynamic contents / takeaway drawer (4 columns for compact details) -->
+    <div class="lg:col-span-4 flex flex-col justify-between h-full min-h-0">
+      <div id="info-drawer" class="bg-white rounded-xl p-4 border border-slate-100 shadow-sm flex-1 flex flex-col justify-between h-full min-h-0">
+        
+        <!-- Default State: System Introduction -->
+        <div id="drawer-welcome" class="space-y-3 flex-1 overflow-y-auto pr-1">
+          <div class="flex items-center gap-2">
+            <span class="p-1.5 bg-blue-50 text-blue-600 rounded">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            </span>
+            <h4 class="text-sm font-bold text-[#032d60] avant-garde">Curriculum Topic Explorer</h4>
+          </div>
+          <p class="text-slate-600 text-xs leading-relaxed">
+            Storefront Next (sfNext) functions as an advanced headless architectural layer layered on top of core Salesforce B2C systems. Use the navigation buttons below to explore each essential subject block.
+          </p>
+          <div class="bg-blue-50/50 rounded-lg p-3 border border-blue-100/50">
+            <h5 class="font-bold text-[10px] text-blue-700 tracking-wider uppercase mb-0.5">Architecture Guidance</h5>
+            <p class="text-[10px] text-blue-800 leading-relaxed">
+              Understanding the boundary lines of SCAPI endpoints, secure SLAS handshakes, and edge CDN cache layers eliminates developer code churn on commerce networks.
+            </p>
+          </div>
+        </div>
+
+        <!-- Detail Layout (Shown when node selected) -->
+        <div id="drawer-details" class="hidden flex-1 flex flex-col justify-between h-full min-h-0">
+          <div class="flex-1 overflow-y-auto pr-1">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2">
+              <span id="detail-tag" class="text-[9px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-800 tracking-wide uppercase">TAG</span>
+              <span id="detail-index" class="text-[10px] text-slate-400 font-semibold">Section 1/7</span>
+            </div>
+            <h4 id="detail-title" class="text-base font-bold text-[#032d60] avant-garde mb-1">Selected Node</h4>
+            <p id="detail-subtitle" class="text-[10px] font-medium text-slate-400 italic mb-2">How it fits</p>
+            <ul id="detail-list" class="space-y-2 text-slate-600 text-[11px] leading-relaxed mb-4">
+              <!-- Dynamically populated bullets -->
+            </ul>
+          </div>
+
+          <!-- Sandbox Pro Tip Panel -->
+          <div id="pro-tip-box" class="rounded-lg p-3 border mb-3">
+            <h5 class="font-bold text-[10px] uppercase mb-0.5" id="pro-tip-title">PRO TIP</h5>
+            <p class="text-[10px] leading-relaxed" id="pro-tip-text">Pro tip content...</p>
+          </div>
+        </div>
+
+        <!-- Topic Buttons Nav Menu (Compact design optimized for space) -->
+        <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-1.5 text-[10px] h-[130px] overflow-y-auto">
+          <button onclick="loadTopic(1)" class="topic-btn border border-slate-200 hover:bg-slate-50 p-1.5 rounded font-semibold text-slate-600 transition-all text-left truncate">1. B2C Platform & POD</button>
+          <button onclick="loadTopic(2)" class="topic-btn border border-slate-200 hover:bg-slate-50 p-1.5 rounded font-semibold text-slate-600 transition-all text-left truncate">2. Business Manager</button>
+          <button onclick="loadTopic(3)" class="topic-btn border border-slate-200 hover:bg-slate-50 p-1.5 rounded font-semibold text-slate-600 transition-all text-left truncate">3. SCAPI Layer</button>
+          <button onclick="loadTopic(4)" class="topic-btn border border-slate-200 hover:bg-slate-50 p-1.5 rounded font-semibold text-slate-600 transition-all text-left truncate">4. Authentication (SLAS)</button>
+          <button onclick="loadTopic(5)" class="topic-btn border border-slate-200 hover:bg-slate-50 p-1.5 rounded font-semibold text-slate-600 transition-all text-left truncate">5. CDN & eCDN Edge</button>
+          <button onclick="loadTopic(6)" class="topic-btn border border-slate-200 hover:bg-slate-50 p-1.5 rounded font-semibold text-slate-600 transition-all text-left truncate">6. Storefront Landscape</button>
+          <button onclick="loadTopic(7)" class="topic-btn col-span-2 border border-slate-200 hover:bg-slate-50 p-1.5 rounded font-semibold text-slate-600 transition-all text-center">7. Ecosystem Integration & Data Cloud</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Optimized Compact Footer -->
+  <footer class="border-t border-slate-200 pt-1.5 h-[5%] min-h-[25px] flex items-center justify-between text-[11px] text-slate-400">
+    <div>
+      <span>&copy; 2026 Salesforce, Inc. All rights reserved. Various trademarks held by respective owners.</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="#" class="hover:text-[#0176D3] transition-colors">Course Manual</a>
+      <span>&bull;</span>
+      <a href="#" class="hover:text-[#0176D3] transition-colors">sfNext Resource Hub</a>
+      <span>&bull;</span>
+      <a href="#" class="hover:text-[#0176D3] transition-colors">Support Deck</a>
+    </div>
+  </footer>
+
+  <script>
+    // System Topics Database (Content derived from sfNext architectural instructions)
+    const topics = {
+      1: {
+        title: "B2C Commerce Platform & POD Architecture",
+        subtitle: "Multi-tenant SaaS model & Point of Delivery execution",
+        tag: "POD Cluster & Deployment",
+        index: "Topic 1 of 7",
+        activeLayer: "pod",
+        bullets: [
+          "<strong>Multi-Tenant SaaS Foundation:</strong> Ensures secure logical separation using dedicated databases per storefront tenant.",
+          "<strong>POD Structure:</strong> Hardware & software clusters serving staging/production tiers reliably.",
+          "<strong>Primary Instance Groups (PIG):</strong> Staging -> Replication -> Production architecture guides live Merchant changes.",
+          "<strong>Deploy Patterns:</strong> Secondary Instance Groups handle volatile sandboxes and test sandboxes out-of-box."
+        ],
+        tipColor: "bg-emerald-50 border-emerald-200 text-emerald-800",
+        tipTitle: "SANDBOX STRATEGY",
+        tipText: "Unlike production replication groups, Sandboxes reside inside Secondary Instance Groups, protecting core shop traffic."
+      },
+      2: {
+        title: "Business Manager Operations",
+        subtitle: "Merchandising and Provisioning layer",
+        tag: "Commerce Operations",
+        index: "Topic 2 of 7",
+        activeLayer: "bm",
+        bullets: [
+          "<strong>Unified Operations Console:</strong> Central hub controlling inventory catalogs, regional pricing, promotions, and multilingual setups.",
+          "<strong>Automated Storefront Next Provisioning:</strong> Initial onboarding creates your code repo, MRT project pipelines, and secure clients automatically.",
+          "<strong>Seamless Replication:</strong> Securely pushes merchant changes from Staging instances directly to Production in clicks, not code."
+        ],
+        tipColor: "bg-amber-50 border-amber-200 text-amber-800",
+        tipTitle: "ADMIN ADVICE",
+        tipText: "Business Manager handles automatic provisioning of SCAPI configuration profiles. Ensure CORS headers match sfNext client hosts."
+      },
+      3: {
+        title: "The SCAPI Layer (Salesforce Commerce API)",
+        subtitle: "The headless conduit connecting client to cart",
+        tag: "API Services",
+        index: "Topic 3 of 7",
+        activeLayer: "scapi",
+        bullets: [
+          "<strong>API Partitioning:</strong> Strictly divides secure backend tasks (Admin APIs) from public store activities (Shopper APIs).",
+          "<strong>The Headless Conduit:</strong> Serves as the real-time interface communicating directly with B2C cartridge logic.",
+          "<strong>Standard Request flow:</strong> Client browser -> MRT Server-Side Renderer (SSR) -> SCAPI endpoints -> Cartridge logic.",
+          "<strong>SCAPI Advantage:</strong> Standardized, scalable go-forward API framework surpassing the legacy OCAPI patterns."
+        ],
+        tipColor: "bg-blue-50 border-blue-200 text-blue-800",
+        tipTitle: "DEVELOPER FOCUS",
+        tipText: "When writing custom cartridges, leverage Shopper APIs for all catalog displays to ensure lightning-fast client loads."
+      },
+      4: {
+        title: "Authentication: SLAS Gateway",
+        subtitle: "Salesforce Local Security/Authentication Service",
+        tag: "Access Control",
+        index: "Topic 4 of 7",
+        activeLayer: "slas",
+        bullets: [
+          "<strong>Headless Auth:</strong> Essential session architecture handling authentication without standard server browser sessions.",
+          "<strong>Identity layer Routing:</strong> Sits securely between modern client apps and standard B2C core user directories.",
+          "<strong>Public vs. Private Clients:</strong> Shoppers leverage public clients (token-based), while payment systems employ private secrets."
+        ],
+        tipColor: "bg-teal-50 border-teal-200 text-teal-800",
+        tipTitle: "SECURITY STANDARD",
+        tipText: "SLAS protects checkout routing. Always instantiate your client as public for front-end SDK calls to avoid exposing private credentials."
+      },
+      5: {
+        title: "CDN and eCDN Architecture",
+        subtitle: "Edge delivery networks prioritizing scale and protection",
+        tag: "Edge Delivery",
+        index: "Topic 5 of 7",
+        activeLayer: "ecdn",
+        bullets: [
+          "<strong>The Two-CDN Architecture:</strong> eCDN (Cloudflare) caches catalog assets while MRT CloudFront renders storefront files.",
+          "<strong>High Cache Hit Ratios:</strong> Leverages the server-side rendering (SSR) nature of sfNext to load elements faster.",
+          "<strong>Edge Shielding:</strong> Features out-of-the-box WAF protection, native TLS certificate handshakes, and active DDoS mitigation."
+        ],
+        tipColor: "bg-rose-50 border-rose-200 text-rose-800",
+        tipTitle: "PERFORMANCE TRICK",
+        tipText: "Keep static images hosted on the standard B2C system catalog to enjoy immediate edge caching on the embedded eCDN."
+      },
+      6: {
+        title: "The Storefront Landscape (Where sfNext Fits)",
+        subtitle: "Evolution of storefront patterns",
+        tag: "Storefront Tech",
+        index: "Topic 6 of 7",
+        activeLayer: "ui",
+        bullets: [
+          "<strong>Historical Progress:</strong> SiteGenesis (Pipelines/Controller) -> SFRA (SaaS template) -> PWA Kit -> Storefront Next (Modern default).",
+          "<strong>Server-Side-Rendering Default:</strong> Unlike standard single-page app frameworks, sfNext renders on the server to maximize index indexing.",
+          "<strong>Hybrid Capabilities:</strong> sfNext coexists beautifully with standard SFRA storefront elements during transitional migrations."
+        ],
+        tipColor: "bg-purple-50 border-violet-200 text-violet-800",
+        tipTitle: "COEXISTENCE RULE",
+        tipText: "You can combine sfNext pages alongside existing SFRA catalogs, but sfNext cannot be loaded alongside standard PWA Kit code bases."
+      },
+      7: {
+        title: "Broader Salesforce Integration",
+        subtitle: "Empowering customer 360",
+        tag: "Unified Ecosystem",
+        index: "Topic 7 of 7",
+        activeLayer: "pod",
+        bullets: [
+          "<strong>Data Cloud Unification:</strong> Seamless order data and profiles mapped dynamically to Customer 360 registries.",
+          "<strong>Agentforce Adoption:</strong> Native endpoints allow Agent actions to directly review orders and trigger cart checkout processes.",
+          "<strong>MuleSoft Backbone:</strong> The preferred integration standard to connect modern storefronts to legacy ERP and OMS databases."
+        ],
+        tipColor: "bg-indigo-50 border-indigo-200 text-indigo-800",
+        tipTitle: "ENTERPRISE INTEGRATION",
+        tipText: "Leverage MuleSoft Commerce pipelines for real-time inventory checks against older, on-premises warehouses during checkout."
+      }
+    };
+
+    // Load active topic content to Detail panel
+    function loadTopic(id) {
+      const topic = topics[id];
+      if (!topic) return;
+
+      // Update Active Navigation highlights
+      document.querySelectorAll('.topic-btn').forEach((btn, idx) => {
+        if (idx === (id - 1) || (id === 7 && idx === 6)) {
+          btn.classList.add('bg-blue-50', 'border-[#0176D3]', 'text-[#0176D3]');
+        } else {
+          btn.classList.remove('bg-blue-50', 'border-[#0176D3]', 'text-[#0176D3]');
+        }
+      });
+
+      // Show/Hide introductory content vs dashboard details
+      document.getElementById('drawer-welcome').classList.add('hidden');
+      document.getElementById('drawer-details').classList.remove('hidden');
+
+      // Populate targeted data inside the sidebar
+      document.getElementById('detail-tag').innerText = topic.tag;
+      document.getElementById('detail-index').innerText = topic.index;
+      document.getElementById('detail-title').innerText = topic.title;
+      document.getElementById('detail-subtitle').innerText = topic.subtitle;
+      
+      const listContainer = document.getElementById('detail-list');
+      listContainer.innerHTML = '';
+      topic.bullets.forEach(bullet => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2';
+        li.innerHTML = `
+          <svg class="w-3.5 h-3.5 text-[#0176D3] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+          </svg>
+          <span>${bullet}</span>
+        `;
+        listContainer.appendChild(li);
+      });
+
+      // Populate pro-tip content
+      const proTipBox = document.getElementById('pro-tip-box');
+      proTipBox.className = `rounded-lg p-3 border mb-3 ${topic.tipColor}`;
+      document.getElementById('pro-tip-title').innerText = topic.tipTitle;
+      document.getElementById('pro-tip-text').innerText = topic.tipText;
+
+      // Update Visualizer highlight
+      document.querySelectorAll('.role-card').forEach(card => {
+        card.classList.remove('active-card');
+      });
+      const activeCard = document.getElementById(`btn-layer-${topic.activeLayer}`);
+      if (activeCard) activeCard.classList.add('active-card');
+
+      // Coordinate dynamic path glows based on topic layer
+      resetPathGlows();
+      if (topic.activeLayer === 'ecdn') {
+        document.getElementById('flow-ui-ecdn-active').classList.remove('hidden');
+      } else if (topic.activeLayer === 'scapi') {
+        document.getElementById('flow-ui-ecdn-active').classList.remove('hidden');
+        document.getElementById('flow-ecdn-scapi-active').classList.remove('hidden');
+      } else if (topic.activeLayer === 'pod') {
+        document.getElementById('flow-ui-ecdn-active').classList.remove('hidden');
+        document.getElementById('flow-ecdn-scapi-active').classList.remove('hidden');
+        document.getElementById('flow-scapi-pod-active').classList.remove('hidden');
+      } else if (topic.activeLayer === 'slas') {
+        document.getElementById('flow-slas-scapi-active').classList.remove('hidden');
+      } else if (topic.activeLayer === 'bm') {
+        document.getElementById('flow-bm-pod-active').classList.remove('hidden');
+      }
+    }
+
+    // Help flow control
+    function resetPathGlows() {
+      document.getElementById('flow-ui-ecdn-active').classList.add('hidden');
+      document.getElementById('flow-ecdn-scapi-active').classList.add('hidden');
+      document.getElementById('flow-scapi-pod-active').classList.add('hidden');
+      document.getElementById('flow-slas-scapi-active').classList.add('hidden');
+      document.getElementById('flow-bm-pod-active').classList.add('hidden');
+    }
+
+    function resetVisualization() {
+      if (simTimer) clearTimeout(simTimer);
+      resetPathGlows();
+      document.querySelectorAll('.role-card').forEach(card => card.classList.remove('active-card'));
+      document.querySelectorAll('.topic-btn').forEach(btn => btn.className = "topic-btn border border-slate-200 hover:bg-slate-50 p-1.5 rounded font-semibold text-slate-600 transition-all text-left truncate");
+      document.getElementById('drawer-details').classList.add('hidden');
+      document.getElementById('drawer-welcome').classList.remove('hidden');
+    }
+
+    // Automatically simulate request flow sequence (Browser -> CDN -> SLAS -> SCAPI -> Core POD)
+    let simTimer;
+    function startSimulation() {
+      resetVisualization();
+      let step = 0;
+      
+      function runStep() {
+        if (step === 0) {
+          loadTopic(6); // Highlights Browser UI
+          step++;
+          simTimer = setTimeout(runStep, 1500);
+        } else if (step === 1) {
+          loadTopic(5); // Highlights Edge eCDN
+          step++;
+          simTimer = setTimeout(runStep, 1500);
+        } else if (step === 2) {
+          loadTopic(4); // Highlights SLAS Auth
+          step++;
+          simTimer = setTimeout(runStep, 1500);
+        } else if (step === 3) {
+          loadTopic(3); // Highlights SCAPI layer
+          step++;
+          simTimer = setTimeout(runStep, 1500);
+        } else if (step === 4) {
+          loadTopic(1); // Highlights Platform Core DB
+          step++;
+        }
+      }
+      runStep();
+    }
+
+    // Attach click events on visual system node blocks
+    document.getElementById('btn-layer-ui').addEventListener('click', () => loadTopic(6));
+    document.getElementById('btn-layer-ecdn').addEventListener('click', () => loadTopic(5));
+    document.getElementById('btn-layer-slas').addEventListener('click', () => loadTopic(4));
+    document.getElementById('btn-layer-scapi').addEventListener('click', () => loadTopic(3));
+    document.getElementById('btn-layer-pod').addEventListener('click', () => loadTopic(1));
+    document.getElementById('btn-layer-bm').addEventListener('click', () => loadTopic(2));
+
+  </script>
+</body>
+</html>
